@@ -1,0 +1,59 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Webhooks",
+  "colors": {
+    "primary": "#16a34a",
+    "light": "#22c55e",
+    "dark": "#15803d"
+  },
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting Started",
+        "pages": [
+          "getting-started",
+          "endpoints",
+          "verification",
+          "events"
+        ]
+      },
+      {
+        "group": "Clients",
+        "pages": [
+          "clients"
+        ]
+      },
+      {
+        "group": "Sales",
+        "pages": [
+          "leads",
+          "estimates",
+          "proposals",
+          "contracts"
+        ]
+      },
+      {
+        "group": "Billing",
+        "pages": [
+          "invoices",
+          "payments",
+          "expenses"
+        ]
+      },
+      {
+        "group": "Projects & Work",
+        "pages": [
+          "projects",
+          "tasks"
+        ]
+      },
+      {
+        "group": "Support",
+        "pages": [
+          "tickets"
+        ]
+      }
+    ]
+  }
+}
