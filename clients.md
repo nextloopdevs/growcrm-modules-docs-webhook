@@ -9,8 +9,8 @@ description: Payload reference for client.created, client.updated, client.sundry
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions
 > apply to every event below and are not repeated here.
 
-Clients expose all five keys: `client.created`, `client.updated`, `client.deleted`, `client.sundry`,
-`client.activity`.
+Clients expose all five keys plus an import key: `client.created`, `client.updated`,
+`client.deleted`, `client.sundry`, `client.activity`, `client.imported`.
 
 ## The client object
 
@@ -120,12 +120,15 @@ shape as `.updated`, just a lower-significance discriminator).
 
 ## `client.activity`
 
-Fires when a child record on the client changes. Clients only produce `type: "comment"` — there are
-no client-level attachments or logs.
+Fires when a child record on the client changes.
 
 | `type` | `action` | Item shape |
 |---|---|---|
-| `comment` | `added`, `deleted` | `{ id, text, author, created }` — `author` is the commenter's first name only. |
+| `attachment` | `added`, `deleted` | `{ id, uniqueid, filename }` — files uploaded to the client's Files tab. The delete event reads the record before removal, so the full shape is available. |
+| `note` | `added`, `updated`, `deleted` | `{ id, title, text, created }` — notes marked **private** are never delivered, as the CRM restricts those to their author. |
+
+There are no client-level comments or logs — the CRM has no client comments feature, so unlike
+projects, leads and tasks, `client.activity` never carries `type: "comment"`.
 
 ```json
 {
@@ -133,9 +136,9 @@ no client-level attachments or logs.
   "id": 12,
   "created": "2026-07-16T08:10:00+00:00",
   "data": {
-    "type": "comment",
+    "type": "note",
     "action": "added",
-    "item": { "id": 501, "text": "Renewed for another year.", "author": "Jane", "created": "2026-07-16T08:10:00.000000Z" }
+    "item": { "id": 72, "title": "Renewal", "text": "Renewed for another year.", "created": "2026-07-16T08:10:00.000000Z" }
   }
 }
 ```
@@ -153,5 +156,38 @@ Fires after the client is deleted. `data` is just the id — the record no longe
   "id": 12,
   "created": "2026-07-16T08:15:00+00:00",
   "data": { "id": 12 }
+}
+```
+
+## `client.imported`
+
+Fires when a bulk client import finishes. Imported clients do **not** fire `client.created` — see
+**[Imports](/events#imports)** for the batch shape, batching rules and the fields common to every
+import event.
+
+Each client record in the batch carries:
+
+| Field | Type |
+|---|---|
+| `id` | integer |
+| `name` | string |
+| `email` | string\|null |
+| `created` | string |
+
+```json
+{
+  "event": "client.imported",
+  "id": "8f3ka92m",
+  "created": "2026-07-31T10:00:00+00:00",
+  "data": {
+    "import_ref": "8f3ka92m",
+    "imported_by": 3,
+    "batch": 1,
+    "batch_count": 2,
+    "totals": { "imported": 1420, "skipped": 8, "errors": 0 },
+    "records": [
+      { "id": 12, "name": "Acme Inc", "email": "billing@acme.example", "created": "2026-07-31T10:00:00.000000Z" }
+    ]
+  }
 }
 ```

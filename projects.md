@@ -9,8 +9,8 @@ description: Payload reference for project.created, project.updated, project.sun
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions
 > apply to every event below and are not repeated here.
 
-Projects expose all five keys: `project.created`, `project.updated`, `project.deleted`,
-`project.sundry`, `project.activity`.
+Projects expose all five keys plus an import key: `project.created`, `project.updated`,
+`project.deleted`, `project.sundry`, `project.activity`, `project.imported`.
 
 ## The project object
 
@@ -126,12 +126,17 @@ shape as `.updated`, just a lower-significance discriminator).
 
 ## `project.activity`
 
-Fires when a child record on the project changes. Projects only produce `type: "comment"` — there
-are no project-level attachments or logs in this key.
+Fires when a child record on the project changes. Projects produce the widest range of activity
+types of any resource — comments, files, notes, checklists and milestones all arrive here.
 
 | `type` | `action` | Item shape |
 |---|---|---|
 | `comment` | `added`, `deleted` | `{ id, text, author, created }` — `author` is the commenter's first name only. |
+| `attachment` | `added`, `deleted` | `{ id, uniqueid, filename }` — files uploaded to the project's Files tab. The delete event reads the record before removal, so the full shape is available. |
+| `note` | `added`, `updated`, `deleted` | `{ id, title, text, created }` |
+| `checklist` | `added`, `updated`, `deleted`, `status_changed` | `{ id, text, status, created }` |
+| `checklist_comment` | `added`, `deleted` | `{ id, checklist_id, text, author, created }` |
+| `milestone` | `added`, `updated`, `deleted` | `{ id, title, color, created }` |
 
 ```json
 {
@@ -146,6 +151,52 @@ are no project-level attachments or logs in this key.
 }
 ```
 
+### Checklists
+
+`status_changed` is a checklist-specific action, fired when an item is ticked or un-ticked. It exists
+so you can react to progress without diffing state — `item.status` is `pending` or `completed`.
+
+```json
+{
+  "event": "project.activity",
+  "id": 305,
+  "created": "2026-07-31T08:20:00+00:00",
+  "data": {
+    "type": "checklist",
+    "action": "status_changed",
+    "item": { "id": 77, "text": "Sign off wireframes", "status": "completed", "created": "2026-07-30 14:00:00" }
+  }
+}
+```
+
+Comments left on a checklist item come through as `checklist_comment`, kept separate from `comment`
+so a note on one checklist item is never mistaken for a comment on the project. `checklist_id` names
+the item it belongs to.
+
+Reordering checklist items does not fire an event, and importing a checklist fires nothing per item.
+
+### Notes
+
+Two kinds of note never fire: notes marked **private** (the CRM restricts those to their author, so
+they are not pushed to subscribers), and personal notes attached to a user rather than a project.
+
+### Milestones
+
+Reordering milestones does not fire an event.
+
+```json
+{
+  "event": "project.activity",
+  "id": 305,
+  "created": "2026-07-31T08:25:00+00:00",
+  "data": {
+    "type": "milestone",
+    "action": "added",
+    "item": { "id": 14, "title": "Phase 2 — build", "color": "info", "created": "2026-07-31 08:25:00" }
+  }
+}
+```
+
 ## `project.deleted`
 
 Fires after the project is deleted. `data` is just the id — the record no longer exists to describe.
@@ -156,5 +207,38 @@ Fires after the project is deleted. `data` is just the id — the record no long
   "id": 305,
   "created": "2026-07-16T08:15:00+00:00",
   "data": { "id": 305 }
+}
+```
+
+## `project.imported`
+
+Fires when a bulk project import finishes. Imported projects do **not** fire `project.created` — see
+**[Imports](/events#imports)** for the batch shape, batching rules and the fields common to every
+import event.
+
+Each project record in the batch carries:
+
+| Field | Type |
+|---|---|
+| `id` | integer |
+| `title` | string |
+| `client_id` | integer\|null |
+| `created` | string |
+
+```json
+{
+  "event": "project.imported",
+  "id": "8f3ka92m",
+  "created": "2026-07-31T10:00:00+00:00",
+  "data": {
+    "import_ref": "8f3ka92m",
+    "imported_by": 3,
+    "batch": 1,
+    "batch_count": 1,
+    "totals": { "imported": 120, "skipped": 0, "errors": 2 },
+    "records": [
+      { "id": 305, "title": "Acme website rebuild", "client_id": 12, "created": "2026-07-31 10:00:00" }
+    ]
+  }
 }
 ```

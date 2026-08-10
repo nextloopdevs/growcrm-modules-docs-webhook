@@ -137,6 +137,10 @@ Fires when a child record on the task changes.
 | `comment` | `added`, `deleted` | `{ id, text, author, created }` — `author` is the commenter's first name only. |
 | `attachment` | `added` | `{ id, uniqueid, filename, created }` |
 | `attachment` | `deleted` | `{ id }` only — the attachment record is already gone by the time this fires. |
+| `checklist` | `added`, `updated`, `deleted`, `status_changed` | `{ id, text, status, created }` — `status_changed` fires when an item is ticked or un-ticked; `status` is `pending` or `completed`. |
+| `checklist_comment` | `added`, `deleted` | `{ id, checklist_id, text, author, created }` — kept separate from `comment` so a note on a checklist item is not mistaken for a comment on the task. |
+
+Reordering checklist items does not fire an event, and importing a checklist fires nothing per item.
 
 ```json
 {

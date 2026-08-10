@@ -9,8 +9,8 @@ description: Payload reference for lead.created, lead.updated, lead.sundry, lead
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions
 > apply to every event below and are not repeated here.
 
-Leads expose all five keys: `lead.created`, `lead.updated`, `lead.deleted`, `lead.sundry`,
-`lead.activity`.
+Leads expose all five keys plus an import key: `lead.created`, `lead.updated`, `lead.deleted`,
+`lead.sundry`, `lead.activity`, `lead.imported`.
 
 ## The lead object
 
@@ -150,6 +150,13 @@ Fires when a child record on the lead changes.
 | `attachment` | `deleted` | `{ id }` only — the attachment record is already gone by the time this fires. |
 | `log` | `added`, `updated` | `{ id, text, created }` |
 | `log` | `deleted` | `{ id }` only — the log record is already gone by the time this fires. |
+| `checklist` | `added`, `updated`, `deleted`, `status_changed` | `{ id, text, status, created }` — `status_changed` fires when an item is ticked or un-ticked; `status` is `pending` or `completed`. |
+| `checklist_comment` | `added`, `deleted` | `{ id, checklist_id, text, author, created }` — kept separate from `comment` so a note on a checklist item is not mistaken for a comment on the lead. |
+
+Leads have **two** separate attachment systems. The `attachment` rows above cover files added from
+the lead's own attachment control. Files uploaded through the Files section against a lead also fire
+`attachment`, but carry `{ id, uniqueid, filename }` and provide the full shape on delete as well
+(that record is read before removal).
 
 ```json
 {
@@ -187,5 +194,40 @@ Fires after the lead is deleted. `data` is just the id — the record no longer 
   "id": 88,
   "created": "2026-07-16T08:15:00+00:00",
   "data": { "id": 88 }
+}
+```
+
+## `lead.imported`
+
+Fires when a bulk lead import finishes. Imported leads do **not** fire `lead.created` — see
+**[Imports](/events#imports)** for the batch shape, batching rules and the fields common to every
+import event.
+
+Each lead record in the batch carries:
+
+| Field | Type |
+|---|---|
+| `id` | integer |
+| `title` | string\|null |
+| `first_name` | string\|null |
+| `last_name` | string\|null |
+| `email` | string\|null |
+| `created` | string |
+
+```json
+{
+  "event": "lead.imported",
+  "id": "8f3ka92m",
+  "created": "2026-07-31T10:00:00+00:00",
+  "data": {
+    "import_ref": "8f3ka92m",
+    "imported_by": 3,
+    "batch": 1,
+    "batch_count": 1,
+    "totals": { "imported": 300, "skipped": 4, "errors": 0 },
+    "records": [
+      { "id": 88, "title": "Website redesign", "first_name": "Sam", "last_name": "Reyes", "email": "sam@example.com", "created": "2026-07-31T10:00:00.000000Z" }
+    ]
+  }
 }
 ```

@@ -22,8 +22,12 @@ Delivery is **asynchronous**. When a subscribed event fires in the CRM:
 
 1. The event is queued as a **delivery** — one row per subscribed, active endpoint.
 2. A background process (running every minute) sends due deliveries.
-3. The receiving server should respond with a `2xx` status within a few seconds. Anything else
-   (including a timeout) counts as a failure and is retried.
+3. The receiving server should respond with a `2xx` status. Requests time out after **15 seconds**;
+   anything other than a `2xx` (including a timeout) counts as a failure and is retried.
+
+Do the real work *after* responding where you can — acknowledge the delivery quickly, then process
+it. A receiver that does slow work before replying risks tripping the timeout and being sent a
+duplicate on retry.
 
 Because delivery happens in the background, a slow or unreachable endpoint never affects the CRM
 itself — creating an invoice, for example, is never slowed down by a webhook receiver being down.
@@ -44,7 +48,7 @@ Every delivery is a JSON object with the same top-level shape:
 | Field | Description |
 |---|---|
 | `event` | The event key, e.g. `invoice.created`. See **[Event reference](/events)** for the full list. |
-| `id` | The affected record's id. |
+| `id` | The affected record's id. The one exception is `<resource>.imported`, where a whole batch is delivered rather than a single record — there `id` is the import's reference **string**, not a numeric id. |
 | `created` | ISO 8601 timestamp of when the event was queued. |
 | `data` | The record's data, shaped for the event's resource type. For deletion events, `data` is just `{ "id": ... }` — the record no longer exists to describe. |
 

@@ -38,20 +38,29 @@
         "pages": [
           "invoices",
           "payments",
-          "expenses"
+          "refunds",
+          "expenses",
+          "products"
         ]
       },
       {
         "group": "Projects & Work",
         "pages": [
           "projects",
-          "tasks"
+          "tasks",
+          "timesheets"
         ]
       },
       {
         "group": "Support",
         "pages": [
           "tickets"
+        ]
+      },
+      {
+        "group": "Organisation",
+        "pages": [
+          "team"
         ]
       }
     ]
