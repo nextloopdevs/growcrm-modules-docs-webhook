@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Webhooks",
+  "name": "Grow CRM - Webhooks",
   "colors": {
     "primary": "#16a34a",
     "light": "#22c55e",
@@ -64,5 +64,14 @@
         ]
       }
     ]
+  },
+  "logo": {
+    "light": "/images/grow-crm-logo.jpg",
+    "dark": "/images/grow-crm-logo.jpg",
+    "href": "https://growcrm.io"
+  },
+  "favicon": {
+    "light": "/images/grow-crm-favicon.ico",
+    "dark": "/images/grow-crm-favicon.ico"
   }
 }
