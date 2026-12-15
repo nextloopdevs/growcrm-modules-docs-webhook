@@ -1,9 +1,6 @@
 ---
 title: Products
-description: Payload reference for item.created, item.updated, item.sundry, item.activity, item.deleted and item.imported webhooks.
 ---
-
-# Products
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions

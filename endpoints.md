@@ -1,9 +1,6 @@
 ---
 title: Endpoints
-description: Creating and managing webhook endpoints, subscribing to events, testing, and the delivery log.
 ---
-
-# Endpoints
 
 An endpoint is a destination URL plus the set of events it should receive.
 

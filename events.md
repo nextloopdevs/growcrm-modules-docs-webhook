@@ -1,9 +1,6 @@
 ---
 title: Event reference
-description: The five-key model shared by every resource, and where to find each resource's full payload reference.
 ---
-
-# Event reference
 
 All events share the envelope described in **[Getting started](/getting-started)**:
 `{ event, id, created, data }`. `id` is always the id of the resource the event is about.

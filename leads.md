@@ -1,9 +1,6 @@
 ---
 title: Leads
-description: Payload reference for lead.created, lead.updated, lead.sundry, lead.activity and lead.deleted webhooks.
 ---
-
-# Leads
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions

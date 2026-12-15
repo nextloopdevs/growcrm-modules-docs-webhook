@@ -1,9 +1,6 @@
 ---
 title: Timesheets
-description: Payload reference for timesheet.created, timesheet.updated and timesheet.deleted webhooks.
 ---
-
-# Timesheets
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions

@@ -1,9 +1,6 @@
 ---
 title: Tasks
-description: Payload reference for task.created, task.updated, task.sundry, task.activity and task.deleted webhooks.
 ---
-
-# Tasks
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions

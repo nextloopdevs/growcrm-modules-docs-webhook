@@ -1,9 +1,6 @@
 ---
 title: Tickets
-description: Payload reference for ticket.created, ticket.updated, ticket.sundry, ticket.activity and ticket.deleted webhooks.
 ---
-
-# Tickets
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions

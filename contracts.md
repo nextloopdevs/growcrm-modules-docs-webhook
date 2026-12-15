@@ -1,9 +1,6 @@
 ---
 title: Contracts
-description: Payload reference for contract.created, contract.updated, contract.sundry and contract.deleted webhooks.
 ---
-
-# Contracts
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions

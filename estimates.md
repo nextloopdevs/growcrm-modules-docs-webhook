@@ -1,9 +1,6 @@
 ---
 title: Estimates
-description: Payload reference for estimate.created, estimate.updated, estimate.sundry, estimate.activity and estimate.deleted webhooks.
 ---
-
-# Estimates
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions

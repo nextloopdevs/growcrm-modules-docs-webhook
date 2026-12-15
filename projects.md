@@ -1,9 +1,6 @@
 ---
 title: Projects
-description: Payload reference for project.created, project.updated, project.sundry, project.activity and project.deleted webhooks.
 ---
-
-# Projects
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions

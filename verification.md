@@ -1,9 +1,6 @@
 ---
 title: Verification
-description: Confirming an incoming webhook request genuinely came from Grow CRM.
 ---
-
-# Verification
 
 Every webhook request carries a set of identifying headers. Check them before trusting a payload.
 

@@ -1,9 +1,6 @@
 ---
 title: Getting started
-description: What Grow CRM webhooks are, how delivery works, and the payload envelope every event shares.
 ---
-
-# Getting started
 
 The Webhooks module lets Grow CRM notify **your own server** in real time when things happen in the
 CRM — an invoice is created, a lead converts, a payment comes in. You give the module a URL and pick

@@ -1,9 +1,6 @@
 ---
 title: Team
-description: Payload reference for team.created, team.updated and team.deleted webhooks.
 ---
-
-# Team
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions

@@ -1,9 +1,6 @@
 ---
 title: Expenses
-description: Payload reference for expense.created, expense.updated, expense.sundry, expense.activity and expense.deleted webhooks.
 ---
-
-# Expenses
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions

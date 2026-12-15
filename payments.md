@@ -1,9 +1,6 @@
 ---
 title: Payments
-description: Payload reference for payment.created, payment.updated, payment.deleted and payment.sundry webhooks.
 ---
-
-# Payments
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions

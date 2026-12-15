@@ -1,9 +1,6 @@
 ---
 title: Clients
-description: Payload reference for client.created, client.updated, client.sundry, client.activity and client.deleted webhooks.
 ---
-
-# Clients
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions

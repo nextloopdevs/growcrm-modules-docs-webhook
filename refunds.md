@@ -1,9 +1,6 @@
 ---
 title: Refunds
-description: Payload reference for refund.created, refund.updated, refund.sundry and refund.deleted webhooks.
 ---
-
-# Refunds
 
 > New to webhooks? Start with **[Getting started](/getting-started)** (envelope, delivery, retries)
 > and **[Verification](/verification)** (confirming a request came from Grow CRM). Those conventions
